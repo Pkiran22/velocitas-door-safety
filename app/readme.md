@@ -58,14 +58,9 @@ docker images
 ```bash
 docker run -d -e RUNTIME_NAME="MyRuntimeName" ghcr.io/eclipse-autowrx/sdv-runtime:latest
 ```
+Here, RUNTIME_NAME: This is the runtime ID used to register the runtime in `playground.digital.auto`.
 
-    **RUNTIME_NAME**
-
-    This is the runtime ID used to register the runtime in `playground.digital.auto`.
-
-
-
-7. Verify the Container and Check whether the container is running.
+6. Verify the Container and Check whether the container is running.
 
 ```bash
 docker ps
@@ -76,7 +71,7 @@ To check runtime logs:
 docker logs <container-id>
 ```
 
-8. Register the Runtime in digital.auto Playground - https://playground.digital.auto
+7. Register the Runtime in digital.auto Playground - https://playground.digital.auto
 
     1. Login to the platform
     2. Go to **Profile → My Assets**
@@ -86,7 +81,7 @@ docker logs <container-id>
     6. Select **Type = Runtime**
     7. Click **Save**
 
-9. Verify Runtime Functionality and To verify the runtime:
+8. Verify Runtime Functionality and To verify the runtime:
 
     1. Open any **prototype model**
     2. Run the prototype
