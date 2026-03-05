@@ -55,31 +55,15 @@ docker images
 
 5. Run the SDV Runtime Container
 
-Run the container using the following command.
-
 ```bash
 docker run -d -e RUNTIME_NAME="MyRuntimeName" ghcr.io/eclipse-autowrx/sdv-runtime:latest
 ```
 
-Optional: Run with custom prefix.
+    **RUNTIME_NAME**
 
-```bash
-docker run -d -e RUNTIME_PREFIX="Kit-" -e RUNTIME_NAME="MyRuntimeName" ghcr.io/eclipse-autowrx/sdv-runtime:latest
-```
+    This is the runtime ID used to register the runtime in `playground.digital.auto`.
 
-#### Runtime Arguments
 
-**RUNTIME_NAME**
-
-This is the runtime ID used to register the runtime in `playground.digital.auto`.
-
-**RUNTIME_PREFIX (Optional)**
-
-Custom prefix for the runtime ID.  
-Default prefix is `"Runtime-"`.  
-Set it to an empty string if no prefix is required.
-
----
 
 7. Verify the Container and Check whether the container is running.
 
