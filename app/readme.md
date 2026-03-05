@@ -24,61 +24,36 @@
 
 ## Hosting digital.auto Runtime on QEMU
 
-### 1. Start QEMU VM
+1. Start the **QEMU virtual machine** and log in to Ubuntu using the configured credentials.
 
-Start the **QEMU virtual machine** and log in to Ubuntu using the configured credentials.
-
----
-
-### 2. Update Package Lists
+2. Update Package Lists and and check whether Docker and Git are installed, Verify it.
 
 ```bash
 sudo apt update
-```
-
----
-
-### 3. Verify Docker and Git Installation
-
-Check whether Docker and Git are installed.
-
-```bash
 docker --version
 git --version
 ```
 
-If they are not installed, install them using the documentation links provided above.
-
----
-
-### 4. Start Docker Service
-
-Start and enable Docker.
+3. Start Docker Service and verify its status
 
 ```bash
 sudo systemctl start docker
 sudo systemctl enable docker
 ```
-
-Verify Docker service status:
-
 ```bash
 sudo systemctl status docker
 ```
 
----
-
-### 5. Pull the SDV Runtime Container Image
-
-Download the SDV runtime image.
+4. Pull the SDV Runtime Container Image and verify it
 
 ```bash
 docker pull ghcr.io/eclipse-autowrx/sdv-runtime:latest
 ```
+```bash
+docker images
+```
 
----
-
-### 6. Run the SDV Runtime Container
+5. Run the SDV Runtime Container
 
 Run the container using the following command.
 
@@ -106,107 +81,34 @@ Set it to an empty string if no prefix is required.
 
 ---
 
-### 7. Verify the Container
-
-Check whether the container is running.
+7. Verify the Container and Check whether the container is running.
 
 ```bash
 docker ps
 ```
-
-Example output:
-
-```
-CONTAINER ID   IMAGE                                   STATUS
-abcd1234       ghcr.io/eclipse-autowrx/sdv-runtime     Up 10 seconds
-```
-
 To check runtime logs:
 
 ```bash
 docker logs <container-id>
 ```
 
----
+8. Register the Runtime in digital.auto Playground - https://playground.digital.auto
 
-### 8. Register Runtime in digital.auto Playground
+    1. Login to the platform
+    2. Go to **Profile → My Assets**
+    3. Navigate to **Runtimes**
+    4. Click **Add Asset**
+    5. Enter the **Runtime Name** (same as `RUNTIME_NAME`)
+    6. Select **Type = Runtime**
+    7. Click **Save**
 
-Open the playground:
+9. Verify Runtime Functionality and To verify the runtime:
 
-https://playground.digital.auto
-
-Steps:
-
-1. Login to the platform
-2. Go to **Profile → My Assets**
-3. Navigate to **Runtimes**
-4. Click **Add Asset**
-5. Enter the **Runtime Name** (same as `RUNTIME_NAME`)
-6. Select **Type = Runtime**
-7. Click **Save**
-
----
-
-### 9. Verify Runtime Functionality
-
-To verify the runtime:
-
-1. Open any **prototype model**
-2. Run the prototype
-3. Select the **runtime created above**
-4. Execute the code
+    1. Open any **prototype model**
+    2. Run the prototype
+    3. Select the **runtime created above**
+    4. Execute the code
 
 If the prototype runs successfully, the runtime setup is working correctly.
 
 ---
-
-# Verification Commands
-
-Check running containers:
-
-```bash
-docker ps
-```
-
-Check container logs:
-
-```bash
-docker logs <container-id>
-```
-
-Stop container if needed:
-
-```bash
-docker stop <container-id>
-```
-
----
-
-# Architecture Overview
-
-The runtime is hosted using the following setup.
-
-```
-Windows Host
-   ↓
-WSL (Ubuntu)
-   ↓
-QEMU Virtual Machine
-   ↓
-Docker Container
-   ↓
-SDV Runtime
-   ↓
-digital.auto Playground
-```
-
----
-
-# Conclusion
-
-This blueprint demonstrates how to:
-
-- Run **SDV Runtime inside a Docker container**
-- Host the runtime inside a **QEMU virtual machine**
-- Register the runtime in **digital.auto Playground**
-- Execute prototypes using the created runtime
